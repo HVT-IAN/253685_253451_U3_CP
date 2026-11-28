@@ -247,6 +247,8 @@ def llenar_encabezado(documento: docx.Document) -> None:
 
 def llenar_enunciado(celda) -> None:
     limpiar_celda(celda)
+    parrafo(celda, "Caso Práctico #4", bold=True, size=11.5, color=AZUL,
+            align=WD_ALIGN_PARAGRAPH.LEFT, space_after=6)
     parrafo(celda, "El registro de los participantes en un concurso incluye: "
                    "matrícula, categoría en la que participa y la edad. Las "
                    "matrículas entre los participantes no se repiten.")
