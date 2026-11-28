@@ -8,6 +8,7 @@ from pathlib import Path
 import docx
 from docx.enum.table import WD_CELL_VERTICAL_ALIGNMENT, WD_TABLE_ALIGNMENT
 from docx.enum.text import WD_ALIGN_PARAGRAPH, WD_BREAK
+from docx.opc.constants import RELATIONSHIP_TYPE as RT
 from docx.oxml import OxmlElement
 from docx.oxml.ns import qn
 from docx.shared import Inches, Pt, RGBColor
@@ -492,6 +493,36 @@ def llenar_ejecucion(celda) -> None:
     )
 
 
+def agregar_hipervinculo(p, url: str, texto: str) -> None:
+    r_id = p.part.relate_to(url, RT.HYPERLINK, is_external=True)
+    enlace = OxmlElement("w:hyperlink")
+    enlace.set(qn("r:id"), r_id)
+
+    run = OxmlElement("w:r")
+    r_pr = OxmlElement("w:rPr")
+    fuentes = OxmlElement("w:rFonts")
+    fuentes.set(qn("w:ascii"), "Consolas")
+    fuentes.set(qn("w:hAnsi"), "Consolas")
+    r_pr.append(fuentes)
+    color = OxmlElement("w:color")
+    color.set(qn("w:val"), "1F4E79")
+    r_pr.append(color)
+    tamano = OxmlElement("w:sz")
+    tamano.set(qn("w:val"), "20")
+    r_pr.append(tamano)
+    subrayado = OxmlElement("w:u")
+    subrayado.set(qn("w:val"), "single")
+    r_pr.append(subrayado)
+    run.append(r_pr)
+
+    nodo_texto = OxmlElement("w:t")
+    nodo_texto.set(qn("xml:space"), "preserve")
+    nodo_texto.text = texto
+    run.append(nodo_texto)
+    enlace.append(run)
+    p._p.append(enlace)
+
+
 def llenar_repositorio(celda) -> None:
     limpiar_celda(celda)
     parrafo(celda, "Repositorio local (Git):", bold=True, size=11,
@@ -499,6 +530,13 @@ def llenar_repositorio(celda) -> None:
     p = parrafo(celda, "", align=WD_ALIGN_PARAGRAPH.LEFT, space_after=4)
     agregar_run(p, r"C:\Users\ian22\Desktop\ED_U3_CP4_ArbolBinario",
                 size=10, font="Consolas", color=RGBColor(0x1F, 0x4E, 0x79))
+    p = parrafo(celda, "", align=WD_ALIGN_PARAGRAPH.LEFT, space_after=4)
+    agregar_run(p, "URI local: ", bold=True, size=10)
+    agregar_hipervinculo(
+        p,
+        "file:///C:/Users/ian22/Desktop/ED_U3_CP4_ArbolBinario",
+        "file:///C:/Users/ian22/Desktop/ED_U3_CP4_ArbolBinario",
+    )
     parrafo(celda,
             "El repositorio incluye las carpetas src y test, los diagramas y "
             "capturas en assets, el informe en docs, el archivo README.md y el "
