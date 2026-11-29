@@ -19,6 +19,7 @@ ASSETS = BASE / "assets"
 DOCS = BASE / "docs"
 PLANTILLA = Path(r"C:\Users\ian22\Downloads\ED_U3_DocumentaciónTecnica.docx")
 SALIDA = DOCS / "ED_U3_DocumentacionTecnica_Resuelta.docx"
+URL_REPOSITORIO = "https://github.com/HVT-IAN/253685_253451_U3_CP"
 
 AZUL = RGBColor(0x1F, 0x38, 0x64)
 GRIS = RGBColor(0x59, 0x59, 0x59)
@@ -525,25 +526,25 @@ def agregar_hipervinculo(p, url: str, texto: str) -> None:
 
 def llenar_repositorio(celda) -> None:
     limpiar_celda(celda)
-    parrafo(celda, "Repositorio local (Git):", bold=True, size=11,
+    parrafo(celda, "Repositorio en GitHub:", bold=True, size=11,
             align=WD_ALIGN_PARAGRAPH.LEFT, space_after=4)
     p = parrafo(celda, "", align=WD_ALIGN_PARAGRAPH.LEFT, space_after=4)
-    agregar_run(p, r"C:\Users\ian22\Desktop\ED_U3_CP4_ArbolBinario",
-                size=10, font="Consolas", color=RGBColor(0x1F, 0x4E, 0x79))
-    p = parrafo(celda, "", align=WD_ALIGN_PARAGRAPH.LEFT, space_after=4)
-    agregar_run(p, "URI local: ", bold=True, size=10)
     agregar_hipervinculo(
         p,
-        "file:///C:/Users/ian22/Desktop/ED_U3_CP4_ArbolBinario",
-        "file:///C:/Users/ian22/Desktop/ED_U3_CP4_ArbolBinario",
+        URL_REPOSITORIO,
+        URL_REPOSITORIO,
     )
     parrafo(celda,
-            "El repositorio incluye las carpetas src y test, los diagramas y "
-            "capturas en assets, el informe en docs, el archivo README.md y el "
-            "control de versiones local. El proyecto puede publicarse en GitHub "
-            "con git remote add origin y git push cuando se requiera un enlace "
-            "remoto.",
+            "El repositorio contiene las carpetas src y test, los scripts de "
+            "generación en tools, el informe en docs, el archivo README.md y el "
+            "historial de versiones. Las imágenes de assets se generan con los "
+            "scripts de tools y no se versionan.",
             align=WD_ALIGN_PARAGRAPH.JUSTIFY)
+    p = parrafo(celda, "", align=WD_ALIGN_PARAGRAPH.LEFT,
+                space_before=6, space_after=4)
+    agregar_run(p, "Copia local: ", bold=True, size=10)
+    agregar_run(p, r"C:\Users\ian22\Desktop\ED_U3_CP4_ArbolBinario",
+                size=10, font="Consolas", color=RGBColor(0x1F, 0x4E, 0x79))
 
 
 def main() -> None:

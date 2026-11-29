@@ -1,5 +1,7 @@
 # ED U3 · Caso Práctico 4 · Árbol Binario de Participantes
 
+**Repositorio:** https://github.com/HVT-IAN/253685_253451_U3_CP
+
 Programa en Java con interfaz Swing para registrar participantes de un concurso
 utilizando un **árbol binario de búsqueda (BST)** cuya clave es la matrícula.
 
@@ -77,7 +79,7 @@ Requiere una sesión gráfica. Las imágenes se guardan en `assets/`.
 ED_U3_CP4_ArbolBinario/
 ├─ src/                 Clases de la aplicación
 ├─ test/                Pruebas y utilidad de captura
-├─ assets/              Diagramas, código y capturas del informe
+├─ assets/              Diagramas, código y capturas (imágenes no versionadas)
 ├─ docs/                Informe en DOCX y PDF
 ├─ tools/               Scripts de generación de imágenes y del informe
 ├─ README.md

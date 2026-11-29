@@ -6,3 +6,6 @@ out/
 .idea/
 __pycache__/
 *.pyc
+
+# Imágenes generadas por los scripts de tools/
+assets/*.png
